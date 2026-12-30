@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>PulseLab Studio — Data Extraction, Dashboards &amp; Automation</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f8f7f4, #0d1016);
+      --card: light-dark(#ffffff, #151a23);
+      --soft: light-dark(#f1efe9, #1c222e);
+      --border: light-dark(#e5e1d8, #283140);
+      --text: light-dark(#171a21, #f3f6fb);
+      --muted: light-dark(#5f6775, #9aa5b5);
+      --accent: light-dark(#0f766e, #2dd4bf);
+      --accent-fg: light-dark(#ffffff, #042f2e);
+      --ok: light-dark(#15803d, #4ade80);
+      --radius: 16px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.55; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 28px 16px 56px; display: grid; gap: 28px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+    h1 { margin: 14px 0 10px; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.18; letter-spacing: -0.025em; }
+    h2 { margin: 0 0 6px; font-size: 1.15rem; }
+    h3 { margin: 0 0 6px; font-size: 1rem; }
+    p { margin: 0; color: var(--muted); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; border: 1px solid var(--border); background: var(--soft); color: var(--text); cursor: pointer; }
+    .btn-pri { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .stat { text-align: center; padding: 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); }
+    .stat strong { display: block; font-size: 1.4rem; font-variant-numeric: tabular-nums; color: var(--accent); }
+    .stat span { font-size: 0.78rem; color: var(--muted); }
+    .tier-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tier-btn { height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--soft); color: var(--text); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .tier-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+    .price { font-size: 1.65rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 10px 0 8px; }
+    ul.feats { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; font-size: 0.85rem; color: var(--muted); }
+    ul.feats li::before { content: "✓ "; color: var(--ok); font-weight: 800; }
+    .repo-card { background: var(--soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: grid; gap: 8px; }
+    .repo-tag { font-size: 0.75rem; font-family: ui-monospace, SFMono-Regular, monospace; color: var(--accent); }
+    footer { text-align: center; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="card">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
+        <span class="pill">100% Async Written Delivery · Zero Fluff · Global Clients</span>
+        <span style="font-size:0.8rem; color:var(--muted); font-family:monospace;">Turnaround: 24–72h</span>
+      </div>
+      <h1>Custom Data Pipelines, Interactive Dashboards &amp; Python Automation</h1>
+      <p style="max-width:680px;">We turn websites, financial APIs, and messy spreadsheets into clean JSON/CSV feeds, Apify Actors, and executive-ready interactive web dashboards — delivered with 100% source code ownership and clear documentation.</p>
+      <div class="cta-row">
+        <a class="btn btn-pri" href="#packages">View Fixed-Price Packages ($55–$450)</a>
+        <a class="btn" href="#repos">Verify Live Open-Source Work →</a>
+      </div>
+    </header>
+
+    <section class="grid-4" aria-label="Highlights">
+      <div class="stat"><strong>6+ APIs</strong><span>Exchange &amp; Web Feeds</span></div>
+      <div class="stat"><strong>&lt; 5 sec</strong><span>Async Extraction Speed</span></div>
+      <div class="stat"><strong>24–72h</strong><span>Typical MVP Turnaround</span></div>
+      <div class="stat"><strong>100%</strong><span>Clean Source Ownership</span></div>
+    </section>
+
+    <section id="repos" class="card">
+      <h2>Verified Public Engineering Work (GitHub)</h2>
+      <p style="margin-bottom:16px; font-size:0.88rem;">Inspect real production Apify Actors &amp; Python data pipelines we built and published:</p>
+      <div class="grid-3">
+        <article class="repo-card">
+          <span class="repo-tag">Python · Async · Apify Actor · Finance</span>
+          <h3>Cross-Exchange Crypto Arbitrage Scanner</h3>
+          <p style="font-size:0.84rem;">Scans live perpetual funding spreads &amp; spot arbitrage across Hyperliquid, Binance, Bybit, Gate.io, KuCoin, and OKX with built-in volume &amp; collision guards.</p>
+          <a href="https://github.com/Chengmun58/crypto-funding-arbitrage-scanner" target="_blank" rel="noopener noreferrer" style="font-size:0.84rem; font-weight:600;">View Repository on GitHub →</a>
+        </article>
+        <article class="repo-card">
+          <span class="repo-tag">Python · Quant · Backtesting API</span>
+          <h3>Global Macro Signal &amp; 2Y Backtester</h3>
+          <p style="font-size:0.84rem;">Computes live RSI, Bollinger Bands, Moving Averages, 60-day Momentum, and 4-strategy historical backtests for any global stocks, ETFs, Gold, or Crypto.</p>
+          <a href="https://github.com/Chengmun58/global-macro-momentum-scanner" target="_blank" rel="noopener noreferrer" style="font-size:0.84rem; font-weight:600;">View Repository on GitHub →</a>
+        </article>
+        <article class="repo-card">
+          <span class="repo-tag">Python · Aggregation · Job &amp; Bounty API</span>
+          <h3>Global Remote Jobs &amp; Bounty Radar</h3>
+          <p style="font-size:0.84rem;">Aggregates and deduplicates Remotive, RemoteOK, Arbeitnow, and verified open Opire bounties with automated USD salary band parsing.</p>
+          <a href="https://github.com/Chengmun58/global-remote-bounty-radar" target="_blank" rel="noopener noreferrer" style="font-size:0.84rem; font-weight:600;">View Repository on GitHub →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="packages" class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+        <div>
+          <h2>Transparent Fixed-Price Service Tiers</h2>
+          <p style="font-size:0.86rem;">Message your target URL, CSV columns, or dashboard mockup on Fiverr/Upwork — no calls needed.</p>
+        </div>
+        <div class="tier-bar">
+          <button type="button" class="tier-btn" data-tier="basic">Basic</button>
+          <button type="button" class="tier-btn active" data-tier="standard">Standard</button>
+          <button type="button" class="tier-btn" data-tier="pro">Pro System</button>
+        </div>
+      </div>
+      <div id="pkgGrid" class="grid-3"></div>
+    </section>
+
+    <footer>
+      PulseLab Studio · Python · Apify · Data Pipelines · Interactive Dashboards · Built for Async Global Delivery
+    </footer>
+  </main>
+
+  <script>
+    const PKGS = [
+      {
+        tag: 'Python / Apify / JSON & CSV',
+        name: 'Web Scraping & Price Monitors',
+        p: { basic: '$65', standard: '$160', pro: '$350' },
+        d: { basic: '2 Days', standard: '3 Days', pro: '5 Days' },
+        f: {
+          basic: ['1 target website or public API', 'Clean CSV & JSON output', 'Full Python source + README'],
+          standard: ['Up to 3 sites or multi-API feeds', 'Deduplication & anomaly filters', 'Docker / Apify Actor ready'],
+          pro: ['Scheduled cloud data pipeline', 'Telegram / Email / Webhook alerts', 'Deployment + 14-day support']
+        }
+      },
+      {
+        tag: 'HTML5 / SVG Charts / Zero-Server',
+        name: 'Interactive KPI & Finance Dashboards',
+        p: { basic: '$85', standard: '$220', pro: '$450' },
+        d: { basic: '2 Days', standard: '4 Days', pro: '7 Days' },
+        f: {
+          basic: ['Single-page interactive KPI & chart UI', 'Mobile-responsive light/dark theme', 'CSV / JSON import & export'],
+          standard: ['Multi-tab filters, search & calculators', 'Custom ROI / strategy backtesting', 'Zero-cost static or cloud hosting'],
+          pro: ['Live API data refresh integration', 'Custom branding & multi-currency', 'Full handoff + deploy guide']
+        }
+      },
+      {
+        tag: 'Python / Excel / Google Sheets',
+        name: 'Spreadsheet & Workflow Automation',
+        p: { basic: '$55', standard: '$140', pro: '$320' },
+        d: { basic: '1–2 Days', standard: '3 Days', pro: '5 Days' },
+        f: {
+          basic: ['Clean & merge messy Excel/CSV files', 'Automated summary metrics', 'Reusable 1-click Python script'],
+          standard: ['Sync external APIs into Google Sheets', 'Scheduled daily/weekly reports', 'Error logging & retries'],
+          pro: ['End-to-end multi-tool pipeline', 'Custom dashboard + threshold alerts', 'Written walkthrough & handoff']
+        }
+      }
+    ];
+    let tier = 'standard';
+    function render() {
+      document.getElementById('pkgGrid').innerHTML = PKGS.map(x => `
+        <article class="repo-card">
+          <span class="repo-tag">${x.tag}</span>
+          <h3>${x.name}</h3>
+          <div class="price">${x.p[tier]} <span style="font-size:0.8rem; font-weight:500; color:var(--muted);">/ ${x.d[tier]}</span></div>
+          <ul class="feats">${x.f[tier].map(i => `<li>${i}</li>`).join('')}</ul>
+        </article>
+      `).join('');
+    }
+    document.querySelectorAll('.tier-btn').forEach(b => b.addEventListener('click', () => {
+      tier = b.dataset.tier;
+      document.querySelectorAll('.tier-btn').forEach(x => x.classList.toggle('active', x === b));
+      render();
+    }));
+    render();
+  </script>
+</body>
+</html>
