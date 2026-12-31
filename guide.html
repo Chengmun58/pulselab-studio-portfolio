@@ -91,20 +91,18 @@
       </section>
 
       <section class="tool-box">
-        <h2>6. Polymarket &amp; Kalshi Prediction Market Odds &amp; Arbitrage API</h2>
-        <p>Unifies live implied probabilities, bid-ask spreads, 24h volume, liquidity/open interest, and automatic cross-platform event matching across Polymarket Gamma API and Kalshi Trade API v2. <strong>$0 start fee + $0.002/market.</strong></p>
+        <h2>6. Polymarket &amp; Kalshi Prediction Market Odds &amp; Arbitrage API (Open Source)</h2>
+        <p>Unifies live implied probabilities, bid-ask spreads, 24h volume, liquidity/open interest, and automatic cross-platform event matching across Polymarket Gamma API and Kalshi Trade API v2 (handles Kalshi's fixed-point <code>*_dollars</code> / <code>*_fp</code> schema).</p>
         <div class="links">
-          <a href="https://apify.com/pulselabbbb/prediction-market-odds-arbitrage-scanner" target="_blank" rel="noopener noreferrer">Try Live on Apify Store →</a>
-          <a href="https://github.com/Chengmun58/prediction-market-odds-arbitrage-scanner" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+          <a href="https://github.com/Chengmun58/prediction-market-odds-arbitrage-scanner" target="_blank" rel="noopener noreferrer">GitHub Open-Source Repo →</a>
         </div>
       </section>
 
       <section class="tool-box">
-        <h2>7. Domain Availability, WHOIS, DNS &amp; SSL Certificate Inspector</h2>
-        <p>Batch inspects domain availability, official IANA RDAP WHOIS registrar &amp; expiry dates, DNS &amp; email security (SPF, DMARC, CAA, provider detection), and live TLS/SSL certificates with a deterministic 0–100 security score. <strong>$0 start fee + $0.0025/domain.</strong></p>
+        <h2>7. Domain Availability, WHOIS, DNS &amp; SSL Certificate Inspector (Open Source)</h2>
+        <p>Batch inspects domain availability, official IANA RDAP WHOIS registrar &amp; expiry dates, DNS &amp; email security (SPF, DMARC, CAA, provider detection), and live TLS/SSL certificates with a deterministic 0–100 security score.</p>
         <div class="links">
-          <a href="https://apify.com/pulselabbbb/domain-whois-dns-ssl-inspector" target="_blank" rel="noopener noreferrer">Try Live on Apify Store →</a>
-          <a href="https://github.com/Chengmun58/domain-whois-dns-ssl-inspector" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+          <a href="https://github.com/Chengmun58/domain-whois-dns-ssl-inspector" target="_blank" rel="noopener noreferrer">GitHub Open-Source Repo →</a>
         </div>
       </section>
 
@@ -112,11 +110,12 @@
       <pre><code>from apify_client import ApifyClient
 
 client = ApifyClient("&lt;YOUR_APIFY_TOKEN&gt;")
-run = client.actor("pulselabbbb/domain-whois-dns-ssl-inspector").call(run_input={
-    "domains": ["stripe.com", "apify.com", "openai.com"],
+run = client.actor("pulselabbbb/website-seo-tech-contact-auditor").call(run_input={
+    "urls": ["https://apify.com", "https://stripe.com"],
+    "checkContactPage": True,
 })
 for row in client.dataset(run["defaultDatasetId"]).iterate_items():
-    print(row["domain"], row["securityScore"], row["emailProvider"], row["sslDaysRemaining"])</code></pre>
+    print(row["url"], row["seoScore"], row["emails"], row["techStack"])</code></pre>
     </article>
   </main>
 </body>
