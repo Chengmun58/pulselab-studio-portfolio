@@ -1,0 +1,68 @@
+{
+  "checkedAtUtc": "2026-12-31T15:28:08Z",
+  "totalChecks": 12,
+  "passed": 12,
+  "allOperational": true,
+  "checks": [
+    {
+      "name": "Portfolio Home",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "Actor #1 Store (Crypto Arb)",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "Actor #2 Store (Yahoo Backtest)",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "Actor #3 Store (Remote Bounty)",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "Actor #4 Store (SEO Contact)",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "Actor #5 Store (News Sentiment)",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "Upstream: Hyperliquid API",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "Upstream: Polymarket Gamma",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "Upstream: Kalshi Trade v2",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "Upstream: Remotive Jobs",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "Upstream: IANA RDAP",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "name": "Upstream: Cloudflare DoH",
+      "status": 200,
+      "ok": true
+    }
+  ]
+}
