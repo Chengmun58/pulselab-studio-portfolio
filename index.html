@@ -49,6 +49,8 @@
     ul.feats { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; font-size: 0.85rem; color: var(--muted); }
     ul.feats li::before { content: "✓ "; color: var(--ok); font-weight: 800; }
     .repo-card { background: var(--soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: grid; gap: 8px; }
+    .repo-head { display: flex; align-items: center; gap: 12px; }
+    .repo-icon { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
     .repo-tag { font-size: 0.75rem; font-family: ui-monospace, SFMono-Regular, monospace; color: var(--accent); }
     footer { text-align: center; font-size: 0.8rem; color: var(--muted); }
   </style>
@@ -77,12 +79,17 @@
     </section>
 
     <section id="repos" class="card">
-      <h2>Verified Public Engineering Work (GitHub)</h2>
-      <p style="margin-bottom:16px; font-size:0.88rem;">Inspect real production Apify Actors &amp; Python data pipelines we built and published:</p>
+      <h2>Verified Public Engineering Work (Apify Store &amp; GitHub)</h2>
+      <p style="margin-bottom:16px; font-size:0.88rem;">Inspect real production Apify Actors &amp; open-source Python data pipelines — zero start fee, pay only per verified result:</p>
       <div class="grid-3">
         <article class="repo-card">
-          <span class="repo-tag">Python · Async · Apify Actor · Finance</span>
-          <h3>Cross-Exchange Crypto Arbitrage Scanner</h3>
+          <div class="repo-head">
+            <img class="repo-icon" src="./icons/crypto-arb.png" alt="Crypto Arbitrage Scanner icon" width="44" height="44" loading="lazy" />
+            <div>
+              <span class="repo-tag">Python · Async · Crypto · AI</span>
+              <h3>Crypto Arbitrage &amp; Funding Rate Scanner</h3>
+            </div>
+          </div>
           <p style="font-size:0.84rem;">Scans live perpetual funding spreads &amp; spot arbitrage across Hyperliquid, Binance, Bybit, Gate.io, KuCoin, and OKX with built-in volume &amp; collision guards.</p>
           <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.84rem; font-weight:600;">
             <a href="https://apify.com/pulselabbbb/crypto-funding-arbitrage-scanner" target="_blank" rel="noopener noreferrer">Try Live on Apify Store →</a>
@@ -90,8 +97,13 @@
           </div>
         </article>
         <article class="repo-card">
-          <span class="repo-tag">Python · Quant · Backtesting API</span>
-          <h3>Global Macro Signal &amp; 2Y Backtester</h3>
+          <div class="repo-head">
+            <img class="repo-icon" src="./icons/macro-backtest.png" alt="Yahoo Finance Signal Backtester icon" width="44" height="44" loading="lazy" />
+            <div>
+              <span class="repo-tag">Python · Quant · Backtesting API</span>
+              <h3>Yahoo Finance Signal &amp; 2Y Backtest API</h3>
+            </div>
+          </div>
           <p style="font-size:0.84rem;">Computes live RSI, Bollinger Bands, Moving Averages, 60-day Momentum, and 4-strategy historical backtests for any global stocks, ETFs, Gold, or Crypto.</p>
           <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.84rem; font-weight:600;">
             <a href="https://apify.com/pulselabbbb/global-macro-momentum-scanner" target="_blank" rel="noopener noreferrer">Try Live on Apify Store →</a>
@@ -99,8 +111,13 @@
           </div>
         </article>
         <article class="repo-card">
-          <span class="repo-tag">Python · Aggregation · Job &amp; Bounty API</span>
-          <h3>Global Remote Jobs &amp; Bounty Radar</h3>
+          <div class="repo-head">
+            <img class="repo-icon" src="./icons/remote-bounty.png" alt="Remote Jobs and Bounty Scraper icon" width="44" height="44" loading="lazy" />
+            <div>
+              <span class="repo-tag">Python · Jobs · Open-Source Bounties</span>
+              <h3>Remote Jobs &amp; Bounty Scraper</h3>
+            </div>
+          </div>
           <p style="font-size:0.84rem;">Aggregates and deduplicates Remotive, RemoteOK, Arbeitnow, and verified open Opire bounties with automated USD salary band parsing.</p>
           <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.84rem; font-weight:600;">
             <a href="https://apify.com/pulselabbbb/global-remote-bounty-radar" target="_blank" rel="noopener noreferrer">Try Live on Apify Store →</a>
@@ -108,8 +125,13 @@
           </div>
         </article>
         <article class="repo-card">
-          <span class="repo-tag">Python · Lead Gen · SEO &amp; Tech Stack API</span>
-          <h3>Website SEO, Tech Stack &amp; Contact Extractor</h3>
+          <div class="repo-head">
+            <img class="repo-icon" src="./icons/seo-auditor.png" alt="Website Contact and SEO Auditor icon" width="44" height="44" loading="lazy" />
+            <div>
+              <span class="repo-tag">Python · Lead Gen · SEO &amp; Tech Stack</span>
+              <h3>Website Contact, Tech Stack &amp; SEO Audit</h3>
+            </div>
+          </div>
           <p style="font-size:0.84rem;">Batch extracts business emails, social profiles, detected CMS/tech stacks (Shopify, Next.js, Stripe, GA4), and 0–100 SEO scores in under 1s per URL.</p>
           <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.84rem; font-weight:600;">
             <a href="https://apify.com/pulselabbbb/website-seo-tech-contact-auditor" target="_blank" rel="noopener noreferrer">Try Live on Apify Store →</a>
@@ -117,8 +139,13 @@
           </div>
         </article>
         <article class="repo-card">
-          <span class="repo-tag">Python · RSS/Atom · Market Sentiment API</span>
-          <h3>Global Finance, Tech &amp; Crypto News Sentiment</h3>
+          <div class="repo-head">
+            <img class="repo-icon" src="./icons/news-sentiment.png" alt="Financial and Crypto News Sentiment icon" width="44" height="44" loading="lazy" />
+            <div>
+              <span class="repo-tag">Python · RSS/Atom · AI Sentiment API</span>
+              <h3>Financial, Tech &amp; Crypto News Sentiment</h3>
+            </div>
+          </div>
           <p style="font-size:0.84rem;">Aggregates CNBC, MarketWatch, Google News, Hacker News, TechCrunch, Cointelegraph &amp; Decrypt with deterministic bullish/bearish sentiment scoring.</p>
           <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.84rem; font-weight:600;">
             <a href="https://apify.com/pulselabbbb/global-rss-news-sentiment-monitor" target="_blank" rel="noopener noreferrer">Try Live on Apify Store →</a>
